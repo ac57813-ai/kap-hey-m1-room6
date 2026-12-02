@@ -91,10 +91,7 @@ align-items:center;justify-content:center;position:relative;overflow:hidden}
   <div>5. 13 ธนภัทธ</div>
   <div>6. 12 วรพัฒน์</div>
 </div>
-    <button class="start" onclick="startGame()">▶ เริ่มเกม</button>
-    <div class="footer">ผู้ที่ทำคะแนนสูงสุดคว้าตำแหน่ง “จ้าวแห่งสำรับ”</div>
-  </div>
-
+    <button class="start" id="startBtn">▶ เริ่มเกม</button>
   <div class="card hidden" id="quiz">
     <div class="top">
       <span class="badge" id="counter">ข้อ 1/15</span>
@@ -200,11 +197,46 @@ function showHint(){
 }
 
 function startGame(){
-  i=0; score=0; answered=false;
-  document.getElementById("home").classList.add("hidden");
-  document.getElementById("result").classList.add("hidden");
-  document.getElementById("quiz").classList.remove("hidden");
-  render();
+ current = 0;
+ score = 0;
+
+ document.getElementById("startCard").classList.add("hidden");
+
+ const quiz = document.getElementById("quiz");
+ quiz.classList.remove("hidden");
+ quiz.style.display = "block";
+
+ function showQuestion(){
+ const q = questions[current];
+
+ document.getElementById("counter").textContent =
+   `ข้อ ${current + 1}/${questions.length}`;
+
+ document.getElementById("score").textContent =
+   `คะแนน ${score}`;
+
+ document.getElementById("bar").style.width =
+   `${(current / questions.length) * 100}%`;
+
+ document.getElementById("question").textContent = q.q;
+
+ const answers = document.getElementById("answers");
+ answers.innerHTML = "";
+
+ q.a.forEach((ans, i) => {
+   const btn = document.createElement("button");
+
+   btn.className = "answer";
+   btn.textContent = ans;
+
+   btn.addEventListener("click", function(){
+     answer(i);
+   });
+
+   answers.appendChild(btn);
+ });
+
+ document.getElementById("explain").innerHTML = "";
 }
 function render(){
   answered=false;
